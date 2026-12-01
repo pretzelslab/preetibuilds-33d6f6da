@@ -358,7 +358,7 @@ export const RESEARCH_LAB_PERSONAL: Project[] = [
     description: "Hindustani & film raaga library — one canonical song per raaga, embedded player, singer/composer/movie metadata, and AI-generated lyrics.",
     tags: ["React", "Supabase", "Claude API"],
     status: "building",
-    link: "/melodic-framework",
+    externalLink: "https://melodic-framework.vercel.app",
   },
 ];
 
