@@ -108,11 +108,12 @@ const publications = [
   {
     domain: "Sustainable AI · Systems",
     domainCls: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    title: "Carbon-Aware Inference Router for LLM Systems (CAIR)",
-    authors: "Raghuveeran, P.",
+    title: "CAIR: A Real-Time Carbon-Aware Inference Routing Framework for Sustainable LLM Serving",
+    authors: "Raghuveeran, P., et al.",
     year: "2026",
-    doi: "10.5281/zenodo.19934621",
-    href: "https://zenodo.org/records/19934621",
+    venue: "IEEE GAISS 2026 · IEEE Xplore",
+    doi: "",
+    href: "https://ieeexplore.ieee.org/document/11779716",
   },
   {
     domain: "AI Safety · Adversarial Robustness",
@@ -167,7 +168,7 @@ const ResearchLab = () => {
       <div id="publications" className="max-w-7xl mx-auto px-6 pt-4 scroll-mt-20">
         <SectionHeader
           label="Publications & Preprints"
-          subtitle="Two Zenodo preprints — peer-review pending. DOIs citable."
+          subtitle="CAIR peer-reviewed at IEEE GAISS 2026 (on IEEE Xplore). ZIDR preprint on Zenodo, DOI citable."
         />
         <Link to="/research" className="inline-block mb-2 text-xs text-muted-foreground hover:text-foreground transition-colors">
           Publications &amp; write-ups →
@@ -175,7 +176,7 @@ const ResearchLab = () => {
         <div className="mb-4">
           {publications.map((pub, i) => (
             <motion.a
-              key={pub.doi}
+              key={pub.title}
               href={pub.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -196,7 +197,7 @@ const ResearchLab = () => {
                     {pub.title}
                   </span>
                   <p className="text-xs text-muted-foreground font-mono">
-                    {pub.authors} · Zenodo {pub.year} · DOI: {pub.doi}
+                    {pub.authors} · {pub.venue ?? `Zenodo ${pub.year}`}{pub.doi ? ` · DOI: ${pub.doi}` : ""}
                   </p>
                 </div>
                 <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-0.5">

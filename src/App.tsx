@@ -15,7 +15,7 @@ import Research from "./pages/Research";
 import AIGovernance from "./pages/AIGovernance";
 import ProductIntelligence from "./pages/ProductIntelligence";
 import ClientDiscovery from "./pages/ClientDiscovery";
-import MelodicFramework from "./pages/MelodicFramework";
+import MelodicShowcase from "./pages/MelodicShowcase";
 import AIReadinessAssessment from "./pages/AIReadinessAssessment";
 import AlgorithmicFairnessAuditor from "./pages/AlgorithmicFairnessAuditor";
 import CarbonFairnessFrontier from "./pages/CarbonFairnessFrontier";
@@ -126,7 +126,7 @@ const App = () => (
             <Route path="/ai-governance" element={<AIGovernance />} />
             <Route path="/product-intelligence" element={<ProductIntelligence />} />
             <Route path="/client-discovery" element={<ClientDiscovery />} />
-            <Route path="/melodic-framework" element={<MelodicFramework />} />
+            <Route path="/melodic-framework" element={<MelodicShowcase />} />
             <Route path="/ai-readiness" element={<AIReadinessAssessment />} />
             <Route path="/algorithmic-fairness" element={<AlgorithmicFairnessAuditor />} />
             <Route path="/carbon-fairness" element={<CarbonFairnessFrontier />} />

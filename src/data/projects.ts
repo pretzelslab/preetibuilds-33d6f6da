@@ -355,10 +355,10 @@ export const RESEARCH_LAB_PERSONAL: Project[] = [
   },
   {
     title: "Melodic Framework (Raaga)",
-    description: "Hindustani & film raaga library — one canonical song per raaga, embedded player, singer/composer/movie metadata, and AI-generated lyrics.",
-    tags: ["React", "Supabase", "Claude API"],
+    description: "Find the raaga of a Hindi film song — with its source, the raaga's scale to hear, and related songs. 697 cited songs across 40 raagas; grows with its listeners.",
+    tags: ["React", "Supabase", "YouTube API", "Claude API"],
     status: "building",
-    externalLink: "https://melodic-framework.vercel.app",
+    link: "/melodic-framework",
   },
 ];
 
@@ -403,6 +403,6 @@ export const FEATURED_CARDS: FeaturedCard[] = [
       { value: "100%",  label: "routing precision, 0% fallback failures" },
     ],
     href: "/carbon-router",
-    cta: "View preprint",
+    cta: "Published · IEEE GAISS 2026",
   },
 ];

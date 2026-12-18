@@ -30,7 +30,7 @@ const PHASES = [
     phase: "Phase 2",
     label: "Serving + Quality Eval",
     status: "Complete",
-    items: ["router_api.py — FastAPI server (GET /health · POST /route · POST /route-and-call)", "E3 quality delta: Haiku vs Opus cosine similarity — mean 0.90 on SIMPLE tasks", "Budget enforcement evals: 4/4 state transitions · 0/200 ceiling violations · 92.5% savings in CRITICAL state", "Zenodo preprint published — DOI: 10.5281/zenodo.19934621"],
+    items: ["router_api.py — FastAPI server (GET /health · POST /route · POST /route-and-call)", "E3 quality delta: Haiku vs Opus cosine similarity — mean 0.90 on SIMPLE tasks", "Budget enforcement evals: 4/4 state transitions · 0/200 ceiling violations · 92.5% savings in CRITICAL state", "Zenodo preprint published — DOI: 10.5281/zenodo.19934621", "Peer-reviewed: IEEE GAISS 2026 (UT Austin, Oct 28–30) — on IEEE Xplore"],
   },
   {
     phase: "Phase 3",
@@ -119,6 +119,9 @@ function CarbonRouterContent() {
             <span className="text-xs text-slate-500 bg-slate-800/50 border border-slate-700/50 rounded px-2 py-0.5">FastAPI · Electricity Maps · sentence-transformers · SQLite</span>
           </div>
           <h1 className="text-4xl font-bold text-white">Carbon-Aware LLM Inference Router</h1>
+          <a href="https://ieeexplore.ieee.org/document/11779716" target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-emerald-400 hover:underline">
+            Published at IEEE GAISS 2026 · Read on IEEE Xplore →
+          </a>
           <p className="text-slate-400 max-w-2xl text-base leading-relaxed">
             Route every LLM prompt to the right model size based on task complexity, live grid carbon intensity,
             latency budget, and accuracy floor — simultaneously. Inference now accounts for 60–90% of LLM lifecycle

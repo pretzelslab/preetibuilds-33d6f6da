@@ -289,7 +289,7 @@ const Research = () => {
         <div id="publications" className="space-y-5 scroll-mt-20">
           <div>
             <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/70 mb-1">Publications & Preprints</p>
-            <p className="text-xs text-muted-foreground/60">Two Zenodo preprints — CAIR (carbon-aware inference routing) and ZIDR (gendered adversarial robustness benchmark).</p>
+            <p className="text-xs text-muted-foreground/60">CAIR (carbon-aware inference routing) — peer-reviewed, IEEE GAISS 2026. ZIDR (gendered adversarial robustness benchmark) — Zenodo preprint.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -300,12 +300,12 @@ const Research = () => {
                 <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-[11px] font-medium">
                   Sustainable AI · Systems
                 </div>
-                <span className="text-[10px] font-mono text-muted-foreground/40 whitespace-nowrap">Preprint · Zenodo · 2026</span>
+                <span className="text-[10px] font-mono text-muted-foreground/40 whitespace-nowrap">Published · IEEE GAISS 2026</span>
               </div>
               <h2 className="text-base font-semibold tracking-tight text-foreground mb-0.5">
-                Carbon-Aware Inference Router for LLM Systems (CAIR)
+                CAIR: A Real-Time Carbon-Aware Inference Routing Framework for Sustainable LLM Serving
               </h2>
-              <p className="text-[11px] text-muted-foreground/50 mb-4">Preethi Raghuveeran · 2026</p>
+              <p className="text-[11px] text-muted-foreground/50 mb-4">Preethi Raghuveeran et al. · IEEE GAISS 2026 · UT Austin, Oct 28–30</p>
 
               <div className="space-y-2 mb-4 text-xs">
                 {[
@@ -342,16 +342,19 @@ const Research = () => {
               <div className="rounded-lg bg-muted/20 border border-border/40 px-4 py-2.5 mb-4 flex-1">
                 <p className="text-[10px] font-mono text-muted-foreground/50 mb-1">Cite</p>
                 <p className="text-[10px] text-muted-foreground/70 leading-relaxed font-mono">
-                  Raghuveeran, P. (2026). <em>Carbon-Aware Inference Router for LLM Systems (CAIR)</em>. Zenodo. https://doi.org/10.5281/zenodo.19934621
+                  Raghuveeran, P., et al. (2026). <em>CAIR: A Real-Time Carbon-Aware Inference Routing Framework for Sustainable LLM Serving</em>. IEEE GAISS 2026. IEEE Xplore. https://ieeexplore.ieee.org/document/11779716
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border/40">
-                <a href="https://zenodo.org/records/19934621" target="_blank" rel="noopener noreferrer"
+                <a href="https://ieeexplore.ieee.org/document/11779716" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/60 bg-background text-xs font-medium text-foreground hover:border-foreground/40 transition-colors">
-                  View on Zenodo →
+                  Read on IEEE Xplore →
                 </a>
-                <span className="text-[10px] text-muted-foreground/40">DOI: 10.5281/zenodo.19934621</span>
+                <a href="https://zenodo.org/records/19934621" target="_blank" rel="noopener noreferrer"
+                  className="text-[10px] text-muted-foreground/50 hover:text-foreground transition-colors">
+                  Preprint (Zenodo) →
+                </a>
               </div>
             </div>
 

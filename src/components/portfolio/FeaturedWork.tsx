@@ -14,8 +14,8 @@ const TEASER_TILES = [
   {
     domain: "Publications",
     domainCls: "text-violet-400 bg-violet-500/10 border-violet-500/30",
-    title: "Research Preprints",
-    desc: "2 citable Zenodo preprints — Carbon-Aware Inference Router (CAIR) and Gendered Adversarial Robustness (ZIDR Benchmark).",
+    title: "Research Publications",
+    desc: "CAIR — peer-reviewed at IEEE GAISS 2026, now on IEEE Xplore. Plus the ZIDR Benchmark preprint on gendered adversarial robustness.",
     href: "/research-lab",
     external: false,
   },
