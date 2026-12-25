@@ -40,6 +40,7 @@ import GeoPipeline from "./pages/GeoPipeline";
 import GtmAiReadiness from "./pages/GtmAiReadiness";
 import AiValueLab from "./pages/AiValueLab";
 import CrisisRealismGap from "./pages/CrisisRealismGap";
+import CapabilityDebt from "./pages/CapabilityDebt";
 
 const queryClient = new QueryClient();
 
@@ -76,6 +77,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/gtm-ai-readiness":         "CRM Data Readiness Scan | Preeti Builds",
   "/ai-value-lab":             "AI Value Lab | Preeti Builds",
   "/crisis-realism-gap":       "Crisis Realism Gap | Preeti Builds",
+  "/capability-debt":          "Capability Debt Register | Preeti Builds",
 };
 
 const RouteTitle = () => {
@@ -151,6 +153,7 @@ const App = () => (
             <Route path="/gtm-ai-readiness" element={<GtmAiReadiness />} />
             <Route path="/ai-value-lab" element={<AiValueLab />} />
             <Route path="/crisis-realism-gap" element={<CrisisRealismGap />} />
+            <Route path="/capability-debt" element={<CapabilityDebt />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

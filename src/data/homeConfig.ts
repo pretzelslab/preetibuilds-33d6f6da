@@ -114,6 +114,11 @@ export const GOVERNANCE_TILES: HomeTile[] = [
     does: "Maps a 12-question AI system profile to 13 regulations, with combinatorial risk scoring.",
   },
   {
+    title: "Capability Debt Register", link: "/capability-debt", tags: ["Human oversight", "Upskilling", "Excel"],
+    who: "Team leads, L&D and AI governance leads",
+    does: "Scores which skills fade when AI takes over a task, then guides practice, upskilling or reskilling. Free online register with an executive summary and Excel export.",
+  },
+  {
     title: "AI Readiness Check", link: "/ai-readiness", tags: ["NIST AI RMF", "EU AI Act", "ISO 42001"],
     who: "Leadership teams and consultants",
     does: "25 questions across Strategy, Data, Technology, People and Governance, scored into a report with prioritised gaps.",
