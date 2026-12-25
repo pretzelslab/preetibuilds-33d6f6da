@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 .env
 .vercel
+
+# Local AI tooling (never commit)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
