@@ -10,9 +10,8 @@ import {
   type Answer, type Answers, type Assessment, type CheckId, type Saved,
 } from "@/lib/taskHandover";
 
-const TEAL_BUTTON = "bg-teal-700 text-white hover:bg-teal-800 focus-visible:ring-teal-500";
-const TEAL_TEXT = "text-teal-700 dark:text-teal-300";
-const PANEL = "rounded-xl border border-border/50 bg-card/40 p-5 md:p-8";
+const ACCENT_TEXT = "text-primary dark:text-violet-300";
+const PANEL = "rounded-xl border border-border/50 bg-card/40 p-5 md:p-6";
 
 const load = (): Saved => {
   try { return parseSaved(localStorage.getItem(STORAGE_KEY)); } catch { return parseSaved(null); }
@@ -29,9 +28,9 @@ function Strip({ answers, current, weakest }: { answers: Answers; current?: Chec
         const dot = low
           ? "border-amber-600 bg-amber-500/15 text-amber-800 dark:text-amber-300"
           : c.id === current || (weakest && score === MAX_SCORE)
-            ? "border-teal-700 bg-teal-700 text-white"
+            ? "border-primary bg-primary text-primary-foreground"
             : done
-              ? `border-teal-600 bg-teal-500/10 ${TEAL_TEXT}`
+              ? `border-primary bg-primary/10 ${ACCENT_TEXT}`
               : "border-border bg-background text-muted-foreground";
         return (
           <li key={c.id} aria-current={c.id === current ? "step" : undefined} className="relative flex flex-col items-center text-center">
@@ -57,7 +56,7 @@ function Summary({ task, answers, a, level }: { task: string; answers: Answers; 
   return (
     <>
       <p className="text-sm text-muted-foreground break-words">{task || "Your task"}</p>
-      <Title tabIndex={-1} data-focus className="mt-1 text-3xl md:text-4xl font-bold outline-none">{a.result}</Title>
+      <Title tabIndex={-1} data-focus className="mt-1 text-2xl md:text-3xl font-bold outline-none">{a.result}</Title>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground">{RESULT_TEXT[a.result]}</p>
 
       <div className="my-8"><Strip answers={answers} weakest={a.weakest.map((c) => c.id)} /></div>
@@ -80,11 +79,11 @@ function Summary({ task, answers, a, level }: { task: string; answers: Answers; 
           ) : (
             <ol className="mt-2 space-y-4">
               {a.gaps.map(({ check, score }) => (
-                <li key={check.id} className="border-l-2 border-teal-600 pl-4 text-sm leading-relaxed">
+                <li key={check.id} className="border-l-2 border-primary pl-4 text-sm leading-relaxed">
                   <span className="font-semibold">{check.name}</span> <span className="text-muted-foreground">({score} of {MAX_SCORE})</span>
                   <p className="text-muted-foreground">{check.next}</p>
                   {check.id === "resume" && (
-                    <Link to="/capability-debt" className={`mt-1 inline-block underline underline-offset-4 ${TEAL_TEXT}`}>Track the skill in the Capability Debt Register</Link>
+                    <Link to="/capability-debt" className={`mt-1 inline-block underline underline-offset-4 ${ACCENT_TEXT}`}>Track the skill in the Capability Debt Register</Link>
                   )}
                 </li>
               ))}
@@ -101,10 +100,10 @@ function ExampleResult() {
   const a = assess(EXAMPLE.answers);
   if (!a) return null;
   return (
-    <section aria-labelledby="handover-example" className="mt-14">
-      <h2 id="handover-example" className="text-xl font-semibold">Example result</h2>
+    <section aria-labelledby="handover-example" className="mt-12">
+      <h2 id="handover-example" className="text-lg font-semibold">Example result</h2>
       <p className="mt-1 mb-4 text-sm text-muted-foreground">Made-up answers, to show the summary you'll get at the end.</p>
-      <div className="rounded-xl border border-dashed border-border p-5 md:p-8">
+      <div className="rounded-xl border border-dashed border-border p-5 md:p-6">
         <Summary task={`Example: ${EXAMPLE.task}`} answers={EXAMPLE.answers} a={a} level={3} />
       </div>
     </section>
@@ -117,7 +116,7 @@ function ResultView({ task, answers, a, onReview, onRestart }: { task: string; a
     <div className={PANEL}>
       <Summary task={task} answers={answers} a={a} level={2} />
       <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border/50 pt-5">
-        <Button type="button" className={TEAL_BUTTON} onClick={async () => {
+        <Button type="button" onClick={async () => {
           try { await navigator.clipboard.writeText(summaryText(task, a)); setMessage("Summary copied."); }
           catch { setMessage("Copying didn't work in this browser. Try printing the page instead."); }
         }}><Copy className="w-4 h-4" /> Copy summary</Button>
@@ -163,8 +162,8 @@ export default function HandoverCheck() {
           <label htmlFor="handover-task" className="block text-lg font-semibold">Which task are you thinking of handing over?</label>
           <p id="handover-task-help" className="mt-1 text-sm text-muted-foreground">Pick one task, not a whole job. You can leave this blank.</p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <Input id="handover-task" data-focus aria-describedby="handover-task-help" className="h-11 sm:max-w-md focus-visible:ring-teal-500" maxLength={120} placeholder="e.g. Replying to refund requests" value={task} onChange={(e) => setSaved({ ...saved, task: e.target.value })} />
-            <Button type="submit" className={`h-11 ${TEAL_BUTTON}`}>
+            <Input id="handover-task" data-focus aria-describedby="handover-task-help" className="h-11 sm:max-w-md" maxLength={120} placeholder="e.g. Replying to refund requests" value={task} onChange={(e) => setSaved({ ...saved, task: e.target.value })} />
+            <Button type="submit" className="h-11">
               {answered === 0 ? "Start the check" : firstOpen === -1 ? "See your result" : `Continue (${answered} of ${STEPS.length} answered)`} <ArrowRight className="w-4 h-4" />
             </Button>
             {answered > 0 && <Button type="button" variant="ghost" className="h-11" onClick={restart}>Start again</Button>}
@@ -173,7 +172,7 @@ export default function HandoverCheck() {
         <dl className="mt-8 grid gap-x-6 gap-y-4 border-t border-border/50 pt-6 sm:grid-cols-2 lg:grid-cols-5">
           {CHECKS.map((c) => (
             <div key={c.id}>
-              <dt className={`text-sm font-semibold ${TEAL_TEXT}`}>{c.name}</dt>
+              <dt className={`text-sm font-semibold ${ACCENT_TEXT}`}>{c.name}</dt>
               <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{c.meaning}</dd>
             </div>
           ))}
@@ -202,15 +201,15 @@ export default function HandoverCheck() {
         <p id="handover-help" className="mt-2 text-sm text-muted-foreground">{question.help}</p>
         <div role="radiogroup" aria-labelledby="handover-question" aria-describedby="handover-help" className="mt-5 space-y-2">
           {ANSWER_ORDER.map((id) => (
-            <label key={id} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-teal-500 ${value === id ? "border-teal-600 bg-teal-500/10 text-foreground" : "border-border/60 text-foreground hover:border-teal-600/60"}`}>
-              <input type="radio" name={question.id} className="h-4 w-4 shrink-0 accent-teal-600" checked={value === id} onChange={() => pick(id)} />
+            <label key={id} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary ${value === id ? "border-primary bg-primary/10 text-foreground" : "border-border/60 text-foreground hover:border-primary/60"}`}>
+              <input type="radio" name={question.id} className="h-4 w-4 shrink-0 accent-primary" checked={value === id} onChange={() => pick(id)} />
               {question.options[id]}
             </label>
           ))}
         </div>
         <div className="mt-6 flex items-center justify-between gap-3">
           <Button type="button" variant="ghost" onClick={() => go(step - 1)}><ArrowLeft className="w-4 h-4" /> Back</Button>
-          <Button type="submit" disabled={!value} className={TEAL_BUTTON}>{last ? "See the result" : "Next"} <ArrowRight className="w-4 h-4" /></Button>
+          <Button type="submit" disabled={!value}>{last ? "See the result" : "Next"} <ArrowRight className="w-4 h-4" /></Button>
         </div>
       </form>
     </div>

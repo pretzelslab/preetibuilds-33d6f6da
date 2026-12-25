@@ -1,7 +1,7 @@
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Tooltip } from "recharts";
 import { MAX_SCORE, type Assessment } from "@/lib/taskHandover";
 
-const TEAL = "#0d9488";
+const ACCENT = "hsl(var(--primary))";
 const AMBER = "#d97706";
 
 // Same radar form as the AI Readiness report. The scale is fixed at 0 to 4 so shapes can be compared between tasks.
@@ -21,10 +21,10 @@ export default function ScoreRadar({ a }: { a: Assessment }) {
             contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px", fontSize: "12px" }}
           />
           <Radar
-            dataKey="score" stroke={TEAL} strokeWidth={2} fill={TEAL} fillOpacity={0.2} isAnimationActive={false}
+            dataKey="score" stroke={ACCENT} strokeWidth={2} fill={ACCENT} fillOpacity={0.2} isAnimationActive={false}
             dot={({ cx, cy, index }: { cx: number; cy: number; index: number }) => {
               const low = weakest.has(data[index].name);
-              return <circle key={index} data-weakest={low} cx={cx} cy={cy} r={low ? 6 : 4} fill={low ? AMBER : TEAL} stroke="hsl(var(--card))" strokeWidth={2} />;
+              return <circle key={index} data-weakest={low} cx={cx} cy={cy} r={low ? 6 : 4} fill={low ? AMBER : ACCENT} stroke="hsl(var(--card))" strokeWidth={2} />;
             }}
           />
         </RadarChart>
