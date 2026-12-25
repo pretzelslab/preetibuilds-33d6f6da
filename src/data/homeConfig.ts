@@ -116,12 +116,12 @@ export const GOVERNANCE_TILES: HomeTile[] = [
   {
     title: "Capability Debt Register", link: "/capability-debt", tags: ["Human oversight", "Upskilling", "Excel"],
     who: "Team leads, L&D and AI governance leads",
-    does: "Scores which skills fade when AI takes over a task, then guides practice, upskilling or reskilling. Free online register with an executive summary and Excel export.",
+    does: "Scores which skills fade when AI takes over, then plans practice. Excel export.",
   },
   {
     title: "Human-AI Task Handover Check", link: "/task-handover", tags: ["AI agents", "Human oversight", "Risk"],
     who: "Team leads and operations managers",
-    does: "Ten questions on whether a task is ready for an AI agent, and whether people can take it back. Gives a clear result, the weakest point and next steps.",
+    does: "Ten questions: can an AI agent take this task, and can people take it back?",
   },
   {
     title: "AI Readiness Check", link: "/ai-readiness", tags: ["NIST AI RMF", "EU AI Act", "ISO 42001"],
