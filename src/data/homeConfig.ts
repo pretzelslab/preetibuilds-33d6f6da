@@ -119,6 +119,11 @@ export const GOVERNANCE_TILES: HomeTile[] = [
     does: "Scores which skills fade when AI takes over a task, then guides practice, upskilling or reskilling. Free online register with an executive summary and Excel export.",
   },
   {
+    title: "Human-AI Task Handover Check", link: "/task-handover", tags: ["AI agents", "Human oversight", "Risk"],
+    who: "Team leads and operations managers",
+    does: "Ten questions on whether a task is ready for an AI agent, and whether people can take it back. Gives a clear result, the weakest point and next steps.",
+  },
+  {
     title: "AI Readiness Check", link: "/ai-readiness", tags: ["NIST AI RMF", "EU AI Act", "ISO 42001"],
     who: "Leadership teams and consultants",
     does: "25 questions across Strategy, Data, Technology, People and Governance, scored into a report with prioritised gaps.",
