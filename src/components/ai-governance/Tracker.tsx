@@ -91,7 +91,7 @@ const PILLARS = [
       "Define roles: AI Product Owner, AI Risk Officer, Ethics Reviewer",
       "Run quarterly AI governance reviews at management level",
     ],
-    relatedUpdates: "EU AI Act requires designated responsible persons for high-risk AI by August 2026. ISO 42001 certifiable governance frameworks now available from accredited bodies. NIST AI RMF Govern function updated with sector-specific profiles (2024).",
+    relatedUpdates: "EU AI Act high-risk duties, including assigned human oversight, apply from December 2027 (Annex III) and August 2028 (Annex I). ISO 42001 certifiable governance frameworks now available from accredited bodies. NIST AI RMF Govern function updated with sector-specific profiles (2024).",
     interdependencies: [
       { pillar: "Ethics", how: "Ethics policies are defined within governance frameworks and enforced through governance accountability structures." },
       { pillar: "Privacy", how: "Data governance — a subset of AI governance — determines how personal data used in AI is controlled and protected." },
@@ -242,8 +242,8 @@ const POLICIES = [
     yearReleased: 2024,
     summary: "World's first comprehensive legal framework on AI. Risk-based classification: Unacceptable, High, Limited, Minimal. Bans certain AI outright and imposes strict obligations on high-risk systems including conformity assessments, human oversight, and fundamental rights impact assessments.",
     industries: ["Healthcare","Finance","Law Enforcement","Education","Employment","Critical Infrastructure","Border Control","Justice"],
-    latestUpdateDate: "2025-08-01",
-    latestUpdateSummary: "Prohibitions and GPAI rules in force from August 2025. High-risk AI obligations (conformity assessments, human oversight, FRIA, EU database registration) apply from August 2026. AI Office issued first enforcement guidance Q1 2026.",
+    latestUpdateDate: "2026-07-08",
+    latestUpdateSummary: "Digital Omnibus on AI (Regulation (EU) 2026/1744) moved high-risk obligations to 2 December 2027 (Annex III, stand-alone) and 2 August 2028 (Annex I, in products). Prohibitions in force since February 2025, GPAI rules since August 2025, Article 50 transparency since August 2026. AI Office issued first enforcement guidance Q1 2026.",
     regulatingBody: "European Commission / EU AI Office",
     color: { bg: "#eff6ff", border: "#bfdbfe", text: "#1d4ed8", badge: "#dbeafe" },
     emoji: "🇪🇺",
@@ -258,7 +258,7 @@ const POLICIES = [
         { ref: "Art. 5(1)(f)", text: "Retrospective remote biometric identification: Use of 'post' real-time biometric identification systems against untargeted databases of biometric data scraped from the internet or CCTV footage." },
         { ref: "Art. 5(1)(g)", text: "Predictive policing: AI making individual risk assessments of natural persons for the purpose of predicting the commission of a criminal offence based solely on profiling or personality traits." },
         { ref: "Art. 5(1)(h)", text: "Emotion recognition: AI systems used to infer the emotions of natural persons in the areas of workplace and educational institutions, except for medical or safety reasons." },
-      ], biasConsideration: "Prohibits AI exploiting vulnerabilities of specific demographic groups. Sub-clauses (a)–(d) directly address protected characteristics — bias screening must check against each.", genderConsideration: "Prohibition in (b) explicitly covers gender identity; (c) covers biometric inference of sex; (h) covers workplace surveillance that disproportionately affects women.", complianceAction: "Screen every current and planned AI use case against all 8 sub-clauses. Document the review in writing. Escalate any match to legal counsel immediately. No transitional period — prohibitions applied from August 2025.", riskLevel: "Critical" },
+      ], biasConsideration: "Prohibits AI exploiting vulnerabilities of specific demographic groups. Sub-clauses (a)–(d) directly address protected characteristics — bias screening must check against each.", genderConsideration: "Prohibition in (b) explicitly covers gender identity; (c) covers biometric inference of sex; (h) covers workplace surveillance that disproportionately affects women.", complianceAction: "Screen every current and planned AI use case against all 8 sub-clauses. Document the review in writing. Escalate any match to legal counsel immediately. Prohibitions have applied since 2 February 2025. Two further bans, on AI for non-consensual intimate imagery and child sexual abuse material, apply from 2 December 2026.", riskLevel: "Critical" },
       { category: "Conformity Assessment", clause: "Article 43", subClauseRange: "Art. 43, Annex IV", parameter: "High-Risk Conformity Assessment", pillars: ["governance","risk"], description: "Before market placement, providers of high-risk AI must complete a conformity assessment. Most Annex III systems: internal self-assessment against Annex IV technical documentation. Biometric / emotion recognition AI: third-party notified body assessment required.", subClauses: [
         { ref: "Art. 43(1)", text: "Most high-risk Annex III AI: internal conformity assessment by the provider against the Annex IV technical documentation requirements — no notified body required." },
         { ref: "Art. 43(2)", text: "Biometric identification, emotion recognition, and real-time biometric ID in public: third-party assessment by a EU-recognised notified body is mandatory." },
@@ -706,7 +706,7 @@ const RADAR_META: Record<string, {
   severity: "Critical" | "High" | "Medium";
   keyWatch: string;
 }> = {
-  "eu-ai-act":               { status: "In Force",   enforcementDate: "2025-08-01", nextDeadline: "2026-08-01", severity: "Critical", keyWatch: "Prohibitions in force Aug 2025. High-risk conformity assessments, FRIA, and EU database registration apply Aug 2026 — the hardest deadline." },
+  "eu-ai-act":               { status: "In Force",   enforcementDate: "2025-02-02", nextDeadline: "2027-12-02", severity: "Critical", keyWatch: "Prohibitions in force Feb 2025, GPAI rules Aug 2025, transparency Aug 2026. High-risk obligations deferred to Dec 2027 (Annex III) and Aug 2028 (Annex I)." },
   "nist-ai-rmf":             { status: "In Force",   enforcementDate: "2023-01-26", severity: "High",     keyWatch: "Cyber AI Profile draft (Dec 2025) extends obligations to AI cybersecurity. De-facto required by US sector regulators (OCC, CFPB, HHS)." },
   "nist-csf":                { status: "In Force",   enforcementDate: "2024-02-26", severity: "High",     keyWatch: "Mandatory for US federal agencies and contractors. GOVERN function now covers AI security and supply chain risk." },
   "iso-42001":               { status: "In Force",   enforcementDate: "2023-12-01", severity: "High",     keyWatch: "Only internationally certifiable AI governance standard. Increasingly required in enterprise procurement and regulatory submissions globally." },
@@ -2908,7 +2908,7 @@ function RegulatoryRadarTab({ policies, onSelectPolicy }: { policies: any[]; onS
   }
 
   function daysUntil(d: string) { return Math.ceil((new Date(d).getTime() - Date.now()) / 86400000); }
-  function fmtDate(d: string)   { return new Date(d).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }); }
+  function fmtDate(d: string)   { return new Date(d).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" }); }
 
   const enriched = policies.map(p => ({
     ...p,

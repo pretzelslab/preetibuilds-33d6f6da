@@ -544,7 +544,7 @@ const TYPE_CFG: Record<string, string> = {
 };
 
 function fmtDate(d: string) {
-  return new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  return new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 // ── Detail panel (right side of master-detail) ────────────────────────────────

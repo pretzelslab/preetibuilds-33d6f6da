@@ -112,7 +112,7 @@ INSERT INTO policies (id, name, short_name, regulating_body, jurisdiction, statu
   'European AI Office',
   ARRAY['EU','EEA','Extra-territorial'],
   'Active',
-  'Aug 2026 (high-risk systems)',
+  'Dec 2027 (high-risk, Annex III); Aug 2028 (Annex I)',
   '€35M or 7% of global annual turnover (whichever is higher)',
   'Use this discovery guide to assess a client organisation''s current state of compliance with the EU AI Act. Work through each area with the relevant stakeholder — Legal, Product, Engineering, or Risk — and capture current state, evidence, and gaps.',
   1
@@ -182,10 +182,13 @@ ON CONFLICT (id) DO NOTHING;
 -- ── SEED: COMPLIANCE DEADLINES ───────────────────────────────────────────────
 
 INSERT INTO compliance_deadlines (policy_id, deadline_date, requirement, sort_order) VALUES
-('eu-ai-act', 'Aug 2025', 'Prohibitions on unacceptable-risk AI active', 1),
+('eu-ai-act', 'Feb 2025', 'Prohibitions on unacceptable-risk AI active', 1),
 ('eu-ai-act', 'Aug 2025', 'GPAI model obligations apply', 2),
-('eu-ai-act', 'Aug 2026', 'High-risk AI system obligations fully apply', 3),
-('eu-ai-act', 'Aug 2027', 'All remaining provisions', 4),
+('eu-ai-act', 'Aug 2026', 'Article 50 transparency obligations apply', 3),
+('eu-ai-act', 'Dec 2026', 'New prohibitions apply; synthetic content marking for systems already on the market', 4),
+('eu-ai-act', 'Aug 2027', 'GPAI models placed on the market before Aug 2025 must comply', 5),
+('eu-ai-act', 'Dec 2027', 'High-risk obligations apply: stand-alone systems (Annex III)', 6),
+('eu-ai-act', 'Aug 2028', 'High-risk obligations apply: AI in regulated products (Annex I)', 7),
 ('nist-ai-rmf', 'Ongoing', 'Voluntary framework — no mandatory deadlines. Sector-specific regulators (OCC, SEC, HHS) increasingly reference it.', 1),
 ('nist-ai-rmf', '2024', 'NIST AI 600-1 (GenAI guidance) — assess all generative AI systems against additional risks.', 2),
 ('nist-csf', 'Ongoing', 'Voluntary framework. CISA and sector regulators increasingly mandate CSF alignment.', 1),
