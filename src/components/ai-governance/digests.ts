@@ -43,8 +43,8 @@ export const POLICY_DIGESTS: Record<string, PolicyDigestData> = {
         critical: true,
       },
       {
-        heading: "August 2026 is the hard deadline for most organisations",
-        text: "Prohibited AI bans and GPAI model obligations apply from August 2025. Full high-risk AI system obligations — conformity assessments, technical documentation, human oversight, registration — apply from August 2026. There is no grace period after these dates.",
+        heading: "High-risk deadlines moved to December 2027 and August 2028",
+        text: "Prohibited AI bans have applied since 2 February 2025 and GPAI model obligations since 2 August 2025. The Digital Omnibus on AI (Regulation (EU) 2026/1744) moved the high-risk obligations — conformity assessments, technical documentation, human oversight — from August 2026 to 2 December 2027 for stand-alone (Annex III) systems and 2 August 2028 for AI embedded in regulated products (Annex I). Article 50 transparency rules still applied from 2 August 2026, with extra time until 2 December 2026 to mark synthetic content from generative systems already on the market. New bans on AI for non-consensual intimate imagery and child sexual abuse material apply from 2 December 2026.",
         critical: true,
       },
       {
@@ -62,7 +62,7 @@ export const POLICY_DIGESTS: Record<string, PolicyDigestData> = {
     keyObligations: [
       "Conduct a complete AI system inventory and assign risk classification to every system",
       "Immediately cease any AI uses that fall into Article 5 prohibited categories",
-      "Complete conformity assessments for all high-risk AI systems before August 2026",
+      "Complete conformity assessments for high-risk AI systems before 2 December 2027 (Annex III, stand-alone) or 2 August 2028 (Annex I, embedded in products)",
       "Register high-risk AI systems in the EU AI public database before deployment",
       "Implement human oversight and override controls on all high-risk AI",
       "Conduct Fundamental Rights Impact Assessments (FRIA) for high-risk AI in public-sector or sensitive contexts",
@@ -82,8 +82,8 @@ export const POLICY_DIGESTS: Record<string, PolicyDigestData> = {
         truth: "Deployers — organisations that use AI built by others in their products or operations — carry their own distinct obligations, particularly for high-risk systems. Buying AI from a third party does not transfer your liability.",
       },
       {
-        myth: "We can wait until 2027 for full compliance.",
-        truth: "Prohibited practice bans and GPAI obligations apply from August 2025. High-risk system obligations apply August 2026. Waiting risks enforcement action during the compliance window.",
+        myth: "High-risk rules were delayed, so we can wait until December 2027.",
+        truth: "Only the high-risk obligations moved. Prohibited practice bans have applied since February 2025, GPAI obligations since August 2025, and Article 50 transparency rules since August 2026. High-risk conformity work also has a long lead time, so starting late puts the December 2027 date at risk.",
       },
       {
         myth: "Our AI is 'Limited risk' so we have almost nothing to do.",

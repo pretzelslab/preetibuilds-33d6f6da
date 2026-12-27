@@ -2,10 +2,13 @@ export const IMPLEMENTATION_GUIDES = {
   "eu-ai-act": {
     intro: "Use this discovery guide to assess a client organisation's current state of compliance with the EU AI Act. Work through each area with the relevant stakeholder — Legal, Product, Engineering, or Risk — and capture current state, evidence, and gaps.",
     complianceDeadlines: [
-      { date: "Aug 2025", requirement: "Prohibitions on unacceptable-risk AI active" },
+      { date: "Feb 2025", requirement: "Prohibitions on unacceptable-risk AI active" },
       { date: "Aug 2025", requirement: "GPAI model obligations apply" },
-      { date: "Aug 2026", requirement: "High-risk AI system obligations fully apply" },
-      { date: "Aug 2027", requirement: "All remaining provisions" },
+      { date: "Aug 2026", requirement: "Article 50 transparency obligations apply" },
+      { date: "Dec 2026", requirement: "New prohibitions apply; synthetic content marking for systems already on the market" },
+      { date: "Aug 2027", requirement: "GPAI models placed on the market before Aug 2025 must comply" },
+      { date: "Dec 2027", requirement: "High-risk obligations apply: stand-alone systems (Annex III)" },
+      { date: "Aug 2028", requirement: "High-risk obligations apply: AI in regulated products (Annex I)" },
     ],
     areas: [
       {
